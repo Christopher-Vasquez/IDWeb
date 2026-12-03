@@ -1,0 +1,15 @@
+LAB 08 - Artesanías y Artes Manuales (PostgreSQL + CRUD + Fetch API)
+
+1) npm install pg                       (las demás dependencias ya están del Lab 07)
+2) Crear la BD:   psql -U postgres -c "CREATE DATABASE artesanias_db;"
+3) Crear tablas:  psql -U postgres -d artesanias_db -f sql/schema.sql
+4) Editar .env con tu DB_PASSWORD real de PostgreSQL
+5) npm start  ->  http://localhost:3000
+
+Archivos NUEVOS: db.js, sql/schema.sql, public/css/lab08-extra.css
+Archivos MODIFICADOS: app.js, .env(.example), controllers/authController.js,
+  controllers/productoController.js, middlewares/authMiddleware.js,
+  routes/productoRoutes.js, public/index.html, public/js/main.js
+Sin cambios (copiados tal cual del Lab 07): perfilController, roleMiddleware, logger,
+  errorHandler, authRoutes, perfilRoutes, usuarioPublico, public/css/style.css, iniciar.bat
+Se elimina la carpeta data/ (usuarios.js y productos.js): ahora los datos viven en PostgreSQL.
