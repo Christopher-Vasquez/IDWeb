@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo · Artesanías y Artes Manuales</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lab08-extra.css">
+  <link rel="stylesheet" href="css/lab09.css">
+</head>
+<body class="pagina-catalogo">
+
+  <header class="encabezado">
+    <div class="encabezado__contenido">
+      <h1 class="marca"><a href="/">Artesanías y Artes Manuales</a></h1>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="/" class="activo">Catálogo</a></li>
+          <li id="nav-cuenta"><a href="/login.html">Mi cuenta</a></li>
+          <li id="nav-sesion" hidden>
+            <span id="badge-usuario" class="badge-usuario"></span>
+            <button type="button" id="btn-logout" class="btn btn--pequeño">Salir</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <div class="columna">
+      <!-- Catálogo público de productos -->
+      <section id="catalogo" aria-labelledby="titulo-catalogo">
+        <h2 id="titulo-catalogo">Catálogo de productos</h2>
+        <p class="intro">Alfarería, cerámica, ebanistería, hilados y tejidos, y mueblería rústica hechos a mano.</p>
+        <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoría"></div>
+        <p id="mensaje-catalogo" class="mensaje" role="status"></p>
+        <div id="lista-productos" class="grid-productos"></div>
+      </section>
+
+      <!-- Gestión de piezas del artesano logueado -->
+      <section id="seccion-gestion" class="panel" aria-labelledby="titulo-gestion" hidden>
+        <h2 id="titulo-gestion">Mis artesanías</h2>
+        <p class="intro">Edita o elimina las piezas que has publicado.</p>
+        <div class="tabla-scroll">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th scope="col">Pieza</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-mis-productos"></tbody>
+          </table>
+        </div>
+        <p id="mensaje-tabla" class="mensaje" role="status"></p>
+      </section>
+    </div>
+
+    <!-- Panel lateral: publicar (solo artesanos) o aviso (clientes) -->
+    <aside class="cuenta" aria-label="Panel de gestión">
+      <section id="panel-publicar" class="panel" hidden>
+        <h2 id="titulo-formulario">Publicar una artesanía</h2>
+        <form id="form-publicar">
+          <label for="pub-nombre">Nombre de la pieza</label>
+          <input type="text" id="pub-nombre" required maxlength="80">
+
+          <label for="pub-descripcion">Descripción (opcional)</label>
+          <textarea id="pub-descripcion" maxlength="255" rows="3"></textarea>
+
+          <label for="pub-categoria">Categoría</label>
+          <select id="pub-categoria" required>
+            <option value="alfareria">Alfarería</option>
+            <option value="ceramica">Cerámica</option>
+            <option value="ebanisteria">Ebanistería</option>
+            <option value="hilados-tejidos">Hilados y tejidos</option>
+            <option value="muebleria-rustica">Mueblería rústica</option>
+          </select>
+
+          <label for="pub-precio">Precio (S/)</label>
+          <input type="number" id="pub-precio" required min="0.01" step="0.01">
+
+          <button type="submit" id="btn-guardar" class="btn">Publicar</button>
+          <button type="button" id="btn-cancelar" class="btn btn--secundario" hidden>Cancelar edición</button>
+        </form>
+        <p id="mensaje-publicar" class="mensaje" role="status"></p>
+      </section>
+
+      <section id="aviso-cliente" class="panel panel--aviso" hidden>
+        <p>Tu cuenta es de <strong>cliente</strong>: puedes explorar el catálogo. Para publicar piezas, regístrate como artesano.</p>
+        <p><a href="/login.html">Ir a mi cuenta</a></p>
+      </section>
+
+      <section id="aviso-visitante" class="panel panel--aviso">
+        <p>Explora el catálogo libremente. Para publicar o gestionar piezas, <a href="/login.html">inicia sesión o regístrate</a>.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 · Artesanías y Artes Manuales · Lab 09 Full Stack</p>
+  </footer>
+
+  <script src="js/catalogo.js"></script>
+</body>
+</html>

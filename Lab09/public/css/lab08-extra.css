@@ -1,0 +1,39 @@
+/* public/css/lab08-extra.css - Estilos añadidos en el Lab 08 (tabla de gestión, edición, textarea) */
+.columna { display: flex; flex-direction: column; gap: 2rem; min-width: 0; }
+
+textarea {
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid #cdbfae;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #fff;
+  resize: vertical;
+}
+textarea:focus { border-color: var(--arcilla); outline: none; box-shadow: 0 0 5px rgba(181, 83, 47, 0.45); }
+
+.producto__descripcion { font-size: 0.85rem; color: var(--gris); }
+
+.tabla-scroll { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.tabla th, .tabla td { padding: 0.5rem 0.6rem; text-align: left; border-bottom: 1px solid var(--borde); }
+.tabla th { color: var(--madera); background: #f3ece2; }
+.tabla td.vacio { color: var(--gris); text-align: center; }
+
+.acciones { display: flex; gap: 0.4rem; }
+.btn-mini {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--madera);
+  font-weight: bold;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.btn-mini:hover { border-color: var(--arcilla); }
+.btn-mini--peligro { color: var(--error); }
+.btn-mini--peligro:hover { border-color: var(--error); background: #fdf0f0; }
+
+#btn-cancelar { margin-top: 0.5rem; }

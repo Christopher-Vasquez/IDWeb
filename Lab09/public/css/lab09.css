@@ -1,0 +1,66 @@
+/* lab09.css - Ajustes para las dos páginas (auth + catálogo) */
+
+.marca a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.marca a:hover {
+  text-decoration: underline;
+}
+
+.menu a.activo {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Página de login centrada */
+.pagina-auth .contenedor--auth {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.panel--auth {
+  width: 100%;
+}
+
+.enlace-secundario {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.enlace-secundario a {
+  color: var(--color-primario, #2c5f2d);
+}
+
+/* Badge de usuario en el header del catálogo */
+.badge-usuario {
+  display: inline-block;
+  margin-right: 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.btn--pequeño {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+/* Header nav con sesión */
+#nav-sesion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+@media (max-width: 640px) {
+  #nav-sesion {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

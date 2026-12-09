@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión · Artesanías</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lab08-extra.css">
+  <link rel="stylesheet" href="css/lab09.css">
+</head>
+<body class="pagina-auth">
+
+  <header class="encabezado">
+    <div class="encabezado__contenido">
+      <h1 class="marca"><a href="/">Artesanías y Artes Manuales</a></h1>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="/">Ver catálogo</a></li>
+          <li><a href="/login.html" class="activo">Mi cuenta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor contenedor--auth">
+    <section class="panel panel--auth" aria-labelledby="titulo-auth">
+      <h2 id="titulo-auth">Acceso a tu cuenta</h2>
+      <p class="intro">Inicia sesión o crea una cuenta para comprar o publicar artesanías.</p>
+
+      <div class="pestanas" role="group" aria-label="Acceso">
+        <button type="button" id="tab-login" class="pestana" aria-pressed="true">Iniciar sesión</button>
+        <button type="button" id="tab-registro" class="pestana" aria-pressed="false">Registrarse</button>
+      </div>
+
+      <form id="form-login">
+        <label for="login-email">Correo electrónico</label>
+        <input type="email" id="login-email" required autocomplete="username" placeholder="tu@correo.com">
+
+        <label for="login-password">Contraseña</label>
+        <input type="password" id="login-password" required autocomplete="current-password">
+
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+
+      <form id="form-registro" hidden>
+        <label for="reg-email">Correo electrónico</label>
+        <input type="email" id="reg-email" required autocomplete="username" placeholder="tu@correo.com">
+
+        <label for="reg-password">Contraseña</label>
+        <input type="password" id="reg-password" required minlength="8" maxlength="72" autocomplete="new-password">
+        <small>Entre 8 y 72 caracteres.</small>
+
+        <label for="reg-rol">Quiero registrarme como</label>
+        <select id="reg-rol">
+          <option value="cliente">Cliente (explorar y consultar)</option>
+          <option value="artesano">Artesano (publicar mis piezas)</option>
+        </select>
+
+        <button type="submit" class="btn">Crear cuenta</button>
+      </form>
+
+      <p id="mensaje-auth" class="mensaje" role="alert"></p>
+
+      <p class="enlace-secundario">
+        <a href="/">← Volver al catálogo de productos</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 · Artesanías y Artes Manuales · Lab 09 Full Stack</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
