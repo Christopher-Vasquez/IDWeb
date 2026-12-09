@@ -1,0 +1,5 @@
+window.APP_CONFIG = Object.freeze({
+  supabaseUrl: "__SUPABASE_URL__",
+  publishableKey: "__SUPABASE_PUBLISHABLE_KEY__",
+  apiBase: "__SUPABASE_URL__/functions/v1/artesanias-api"
+});

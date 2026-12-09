@@ -1,5 +1,6 @@
 // public/js/auth.js - Página de Login / Registro
-const API = '/api';
+const API = `${window.APP_CONFIG.apiBase}/api`;
+const TOKEN_KEY = 'artesanias.session';
 
 const $ = (id) => document.getElementById(id);
 const formLogin = $('form-login');
@@ -10,9 +11,15 @@ const tabRegistro = $('tab-registro');
 
 const llamarApi = async (ruta, opciones = {}) => {
   try {
+    const token = localStorage.getItem(TOKEN_KEY);
     const respuesta = await fetch(`${API}${ruta}`, {
       ...opciones,
-      headers: { 'Content-Type': 'application/json', ...(opciones.headers || {}) }
+      headers: {
+        apikey: window.APP_CONFIG.publishableKey,
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(opciones.headers || {})
+      }
     });
     const datos = await respuesta.json();
     return { ok: respuesta.ok, status: respuesta.status, datos };
@@ -28,9 +35,12 @@ const mostrarMensaje = (texto, tipo) => {
 
 // Si ya hay sesión, redirigir al catálogo
 (async () => {
+  if (!localStorage.getItem(TOKEN_KEY)) return;
   const { ok, datos } = await llamarApi('/perfil');
   if (ok && datos.data) {
-    window.location.href = '/';
+    window.location.href = './';
+  } else {
+    localStorage.removeItem(TOKEN_KEY);
   }
 })();
 
@@ -61,8 +71,9 @@ formLogin.addEventListener('submit', async (e) => {
   });
 
   if (ok) {
+    localStorage.setItem(TOKEN_KEY, datos.data.accessToken);
     mostrarMensaje('Sesión iniciada. Redirigiendo al catálogo…', 'exito');
-    setTimeout(() => { window.location.href = '/'; }, 800);
+    setTimeout(() => { window.location.href = './'; }, 800);
   } else {
     mostrarMensaje(datos.message || 'No se pudo iniciar sesión', 'error');
   }

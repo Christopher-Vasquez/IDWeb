@@ -4,10 +4,12 @@ const { Pool } = require('pg');
 
 let config;
 
-if (process.env.DATABASE_URL) {
+const databaseUrl = process.env.DATABASE_URL || process.env.SUPABASE_DATABASE_URL;
+
+if (databaseUrl) {
   // Producción en la nube: una sola URI de conexión
   config = {
-    connectionString: process.env.DATABASE_URL,
+    connectionString: databaseUrl,
     ssl: process.env.DB_SSL === 'false'
       ? false
       : { rejectUnauthorized: false },

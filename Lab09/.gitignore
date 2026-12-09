@@ -5,6 +5,7 @@ node_modules/
 .env
 .env.local
 .env.production
+.supabase-session-secret
 
 # Logs y temporales
 *.log

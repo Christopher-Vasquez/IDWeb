@@ -1,5 +1,6 @@
 // public/js/catalogo.js - Página de catálogo de productos + gestión (artesanos)
-const API = '/api';
+const API = `${window.APP_CONFIG.apiBase}/api`;
+const TOKEN_KEY = 'artesanias.session';
 
 const CATEGORIAS = {
   'alfareria': 'Alfarería',
@@ -33,9 +34,15 @@ let idEditando = null;
 
 const llamarApi = async (ruta, opciones = {}) => {
   try {
+    const token = localStorage.getItem(TOKEN_KEY);
     const respuesta = await fetch(`${API}${ruta}`, {
       ...opciones,
-      headers: { 'Content-Type': 'application/json', ...(opciones.headers || {}) }
+      headers: {
+        apikey: window.APP_CONFIG.publishableKey,
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(opciones.headers || {})
+      }
     });
     const datos = await respuesta.json();
     return { ok: respuesta.ok, status: respuesta.status, datos };
@@ -54,7 +61,8 @@ const sesionExpirada = () => {
   usuarioActual = null;
   cancelarEdicion();
   actualizarVista();
-  window.location.href = '/login.html';
+  localStorage.removeItem(TOKEN_KEY);
+  window.location.href = './login.html';
 };
 
 // ===== Catálogo =====
@@ -273,9 +281,14 @@ const actualizarVista = () => {
 };
 
 const cargarPerfil = async () => {
-  // Intentar /api/perfil o /api/auth/me según lo que exista
-  let res = await llamarApi('/perfil');
-  if (!res.ok) res = await llamarApi('/auth/me');
+  if (!localStorage.getItem(TOKEN_KEY)) {
+    usuarioActual = null;
+    actualizarVista();
+    return;
+  }
+
+  const res = await llamarApi('/perfil');
+  if (res.status === 401) localStorage.removeItem(TOKEN_KEY);
   usuarioActual = res.ok && res.datos.data ? res.datos.data : null;
   actualizarVista();
   await cargarMisProductos();
@@ -286,7 +299,8 @@ btnLogout.addEventListener('click', async () => {
   usuarioActual = null;
   cancelarEdicion();
   actualizarVista();
-  window.location.href = '/login.html';
+  localStorage.removeItem(TOKEN_KEY);
+  window.location.href = './login.html';
 });
 
 // Arranque

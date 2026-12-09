@@ -60,6 +60,30 @@ Abre en el navegador:
 - http://localhost:3000/login.html  → Login / Registro  
 - http://localhost:3000/            → Catálogo de productos  
 
+## Supabase API y publicación web
+
+1. En el Dashboard de Supabase, ejecuta [supabase/setup.sql](supabase/setup.sql) en **SQL Editor**.
+2. En `.env`, configura `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` y `SUPABASE_SECRET_KEY` desde **Project Settings > API Keys**.
+3. Despliega la API:
+
+```bash
+npm install
+npx supabase login
+npm run deploy:supabase
+```
+
+La API se publica como Supabase Edge Function. Supabase Storage no sirve páginas HTML como una web, por eso
+la interfaz se publica en Cloudflare Pages y consume la API de Supabase:
+
+```bash
+npm install
+npx wrangler login
+npm run deploy:cloudflare
+```
+
+La URL del sitio será `https://artesanias-lab09.pages.dev`. Solo la clave publicable se añade al frontend;
+la clave secreta se mantiene como secreto de la Edge Function.
+
 ---
 
 ## 2. Plan de pruebas (flujo completo)
